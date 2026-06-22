@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --accent: #4f46e5;
+  --muted: #6b7280;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Decorative page styles */
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  background: linear-gradient(135deg, rgba(99,102,241,0.04), rgba(6,95,70,0.02));
+}
+
+.hero {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.75));
+  backdrop-filter: blur(6px);
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(16,24,40,0.06);
+  max-width: 900px;
+  width: 100%;
+}
+
+.avatarImg {
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Ensure avatar container is perfectly circular and crops image */
+.avatar {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex: 0 0 auto;
+  display: inline-block;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.06);
+}
+
+/* Make sure the image fills the container */
+.avatarImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.intro {
+  flex: 1;
+}
+
+.name {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.subtitle {
+  margin: 6px 0 12px 0;
+  color: var(--muted);
+}
+
+.bio {
+  margin: 0 0 12px 0;
+  color: #374151;
+}
+
+.actions { display: flex; gap: 0.75rem; align-items: center; margin-top: 10px; }
+
+.btn { display:inline-flex; align-items:center; gap:0.6rem; padding:0.5rem 0.9rem; border-radius:8px; font-weight:600; text-decoration:none; }
+.btnPrimary { background: linear-gradient(90deg,var(--accent),#7c3aed); color: white; box-shadow: 0 6px 20px rgba(79,70,229,0.18); }
+
+.socials { display:inline-flex; gap:0.5rem; }
+.socialBtn { display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; border-radius:8px; background: rgba(15,23,42,0.04); color: var(--foreground); text-decoration:none; }
+.socialBtn svg { display:block; }
+
+
+.infoGrid {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1.25rem;
+}
+
+.infoCard {
+  background: rgba(255,255,255,0.85);
+  padding: 0.6rem 0.9rem;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.04);
+  min-width: 120px;
+}
+
+.label {
+  font-size: 0.75rem;
+  color: #374151;
+}
+
+.value {
+  font-weight: 600;
+  color: var(--foreground);
+  margin-top: 4px;
+}
+
+.link {
+  color: #4f46e5;
+  text-decoration: none;
+}
+.link:hover { text-decoration: underline; }
+
+.footer {
+  margin-top: 2rem;
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+/* Decorative blob */
+.decorBlob {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.14;
+  z-index: 0;
+}
+.decorBlob.one { background: linear-gradient(90deg, rgba(79,70,229,1), rgba(139,92,246,1)); top: 10%; left: 6%; }
+.decorBlob.two { background: linear-gradient(90deg, rgba(6,95,70,1), rgba(14,165,233,1)); bottom: 6%; right: 10%; }
+
+@media (max-width: 640px) {
+  .hero { flex-direction: column; text-align: center; }
+  .infoGrid { justify-content: center; }
+  .decorBlob { display:none; }
+}
+
+/* Spacer used in JSX to create a visual gap */
+/* spacer removed — using margin on .infoGrid instead */
+
+@media (max-width: 640px) {
+  .hero { flex-direction: column; text-align: center; }
+  .infoGrid { justify-content: center; }
+}
